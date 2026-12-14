@@ -1,0 +1,82 @@
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+
+# SwiftPM and Xcode build output
+.build/
+.swiftpm/
+build/
+Build/
+DerivedData/
+*.dSYM/
+*.xcarchive/
+*.xccheckout
+*.xcscmblueprint
+
+# Per-user Xcode settings; keep shared projects and schemes
+xcuserdata/
+*.xcuserstate
+
+# Packaged apps and release downloads belong in GitHub Releases
+dist/
+releases/
+*.app/
+*.dmg
+*.pkg
+*.zip
+
+# Personal scan sessions, packet captures and CSV exports
+session.json
+session-*.json
+captures/
+exports/
+recordings/
+*.csv
+*.pcap
+*.pcapng
+*.btsnoop
+
+# Allow deliberately checked-in synthetic fixtures
+!Tests/**/Fixtures/**/*.csv
+!Tests/**/Fixtures/**/*.zip
+!Tests/**/__fixtures__/**/*.csv
+!Tests/**/__fixtures__/**/*.zip
+
+# Signing credentials and local environment configuration
+*.p12
+*.pfx
+*.key
+*.pem
+*.mobileprovision
+*.provisionprofile
+*.local.xcconfig
+.env
+.env.*
+!.env.example
+
+# Editor state; shared VS Code tasks remain in the repository
+.idea/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# Python icon-tool caches and local virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local logs, test reports and coverage output
+*.log
+TestResults/
+*.xcresult/
+*.profraw
+*.profdata
+coverage/

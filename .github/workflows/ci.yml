@@ -1,0 +1,50 @@
+name: macOS build and checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show build tools
+        run: |
+          swift --version
+          xcodebuild -version
+
+      - name: Run focused core checks with synthetic data
+        run: bash Scripts/test.sh
+
+      - name: Verify the Xcode project builds
+        run: |
+          xcodebuild -project iPhoneSignalFinder.xcodeproj \
+            -scheme iPhoneSignalFinder -configuration Release \
+            -derivedDataPath build/Xcode CODE_SIGNING_ALLOWED=NO build
+
+      - name: Build and verify the local development app
+        run: bash Scripts/build-app.sh
+
+      # Preserve the app's bundle structure, executable mode and signature in its ZIP.
+      # CI deliberately does not launch the UI, request permissions or scan Bluetooth.
+      - name: Upload development app ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iphone-signal-finder-${{ runner.arch }}
+          path: build/iPhone-Signal-Finder-macOS-*.zip
+          if-no-files-found: error
+          retention-days: 14

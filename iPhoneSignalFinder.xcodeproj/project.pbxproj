@@ -1,0 +1,51 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		3082649A420AB28117450D2E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalFinder/AppUninstaller.swift"; sourceTree = SOURCE_ROOT; };
+		B1CB5391214E90007D37B889 = {isa = PBXBuildFile; fileRef = 3082649A420AB28117450D2E; };
+		D486BE1A3920C9B12AE0E1FF = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalCore/AppRemovalValidation.swift"; sourceTree = SOURCE_ROOT; };
+		AE929158E5AB7F336245856F = {isa = PBXBuildFile; fileRef = D486BE1A3920C9B12AE0E1FF; };
+		7B02233E8A166F81CD0ADD6C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalCore/AdvertisementParser.swift"; sourceTree = SOURCE_ROOT; };
+		27B60347B0C1FD0C206CAB20 = {isa = PBXBuildFile; fileRef = 7B02233E8A166F81CD0ADD6C; };
+		308B997CE6308B4E50877B9B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalCore/CSVExport.swift"; sourceTree = SOURCE_ROOT; };
+		5A37C6588865F5818FB455BB = {isa = PBXBuildFile; fileRef = 308B997CE6308B4E50877B9B; };
+		43F7BC518967BC294BEEF4D9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalCore/Records.swift"; sourceTree = SOURCE_ROOT; };
+		0679EAE501773505ED4E3872 = {isa = PBXBuildFile; fileRef = 43F7BC518967BC294BEEF4D9; };
+		55618AF77DD0562921A36757 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalCore/SignalAnalysis.swift"; sourceTree = SOURCE_ROOT; };
+		BD0FBE8F52732103816A4E94 = {isa = PBXBuildFile; fileRef = 55618AF77DD0562921A36757; };
+		1F7D4A2B39A4080CE228457E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalFinder/BluetoothStore.swift"; sourceTree = SOURCE_ROOT; };
+		C04DE61E22039B906C3B8CB8 = {isa = PBXBuildFile; fileRef = 1F7D4A2B39A4080CE228457E; };
+		DB113E1673998C5C4ABE9EA2 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalFinder/ContentView.swift"; sourceTree = SOURCE_ROOT; };
+		76CB49FB0A2F1DB97B1548B9 = {isa = PBXBuildFile; fileRef = DB113E1673998C5C4ABE9EA2; };
+		DA346E094D9A53BABD17991B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalFinder/MeasurementView.swift"; sourceTree = SOURCE_ROOT; };
+		FC74BF4FB5DA408BB630D01C = {isa = PBXBuildFile; fileRef = DA346E094D9A53BABD17991B; };
+		DF4B62B72F0EBA2B0A69C823 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalFinder/SignalDetailView.swift"; sourceTree = SOURCE_ROOT; };
+		3C3FBA51A2FCA4E5495EA840 = {isa = PBXBuildFile; fileRef = DF4B62B72F0EBA2B0A69C823; };
+		E73DE45E602267B04CAEB858 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/SignalFinder/iPhoneSignalFinderApp.swift"; sourceTree = SOURCE_ROOT; };
+		21C61C2392CF89DC3F8BEC8A = {isa = PBXBuildFile; fileRef = E73DE45E602267B04CAEB858; };
+		AD585724A399A480F2133D6F = {isa = PBXFileReference; lastKnownFileType = image.icns; path = "Resources/AppIcon.icns"; sourceTree = SOURCE_ROOT; };
+		1507F021100E808DBE2FAA00 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Resources/Info.plist"; sourceTree = SOURCE_ROOT; };
+		7CE2716387855BBCD12350C8 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Resources/iPhoneSignalFinder.entitlements"; sourceTree = SOURCE_ROOT; };
+		1DDC606E1CEC2284028FC7A6 = {isa = PBXBuildFile; fileRef = AD585724A399A480F2133D6F; };
+		38A007151ABE87CC01A5B6E9 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "iPhone Signal Finder.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		482182478A3ECD4745BEA917 = {isa = PBXGroup; children = (3082649A420AB28117450D2E,D486BE1A3920C9B12AE0E1FF,7B02233E8A166F81CD0ADD6C,308B997CE6308B4E50877B9B,43F7BC518967BC294BEEF4D9,55618AF77DD0562921A36757,1F7D4A2B39A4080CE228457E,DB113E1673998C5C4ABE9EA2,DA346E094D9A53BABD17991B,DF4B62B72F0EBA2B0A69C823,E73DE45E602267B04CAEB858); name = Sources; sourceTree = "<group>"; };
+		6CB02E119BD41FE48D1F7837 = {isa = PBXGroup; children = (AD585724A399A480F2133D6F,1507F021100E808DBE2FAA00,7CE2716387855BBCD12350C8); name = Resources; sourceTree = "<group>"; };
+		1EE63A94BAD0DF0FCB0E7B8C = {isa = PBXGroup; children = (38A007151ABE87CC01A5B6E9); name = Products; sourceTree = "<group>"; };
+		B28B7AF69320201D1CF206EB = {isa = PBXGroup; children = (482182478A3ECD4745BEA917,6CB02E119BD41FE48D1F7837,1EE63A94BAD0DF0FCB0E7B8C); sourceTree = "<group>"; };
+		BCE16DD0260827ECF338C787 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B1CB5391214E90007D37B889,AE929158E5AB7F336245856F,27B60347B0C1FD0C206CAB20,5A37C6588865F5818FB455BB,0679EAE501773505ED4E3872,BD0FBE8F52732103816A4E94,C04DE61E22039B906C3B8CB8,76CB49FB0A2F1DB97B1548B9,FC74BF4FB5DA408BB630D01C,3C3FBA51A2FCA4E5495EA840,21C61C2392CF89DC3F8BEC8A); runOnlyForDeploymentPostprocessing = 0; };
+		0189424A5A60FED329FA868E = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (1DDC606E1CEC2284028FC7A6); runOnlyForDeploymentPostprocessing = 0; };
+		7561BFB015D8F536760CB671 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AB52CB08E0FDF02BF6C67C33 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; }; };
+		59E1BEE911F66DA37FEBACDC = {isa = XCBuildConfiguration; name = Debug; buildSettings = { PRODUCT_NAME = "iPhone Signal Finder"; PRODUCT_MODULE_NAME = iPhoneSignalFinder; EXECUTABLE_NAME = iPhoneSignalFinder; PRODUCT_BUNDLE_IDENTIFIER = com.local.iphonesignalfinder; INFOPLIST_FILE = Resources/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_ENTITLEMENTS = Resources/iPhoneSignalFinder.entitlements; CODE_SIGN_IDENTITY = "-"; CODE_SIGN_STYLE = Manual; ENABLE_APP_SANDBOX = YES; ENABLE_USER_SELECTED_FILES = readwrite; ENABLE_HARDENED_RUNTIME = YES; COMBINE_HIDPI_IMAGES = YES; SWIFT_EMIT_LOC_STRINGS = NO; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; ENABLE_TESTABILITY = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks"; }; };
+		5283471FF90C511CFE244FFF = {isa = XCBuildConfiguration; name = Release; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; }; };
+		F4C425279CD5DDD18FD6DC6D = {isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = "iPhone Signal Finder"; PRODUCT_MODULE_NAME = iPhoneSignalFinder; EXECUTABLE_NAME = iPhoneSignalFinder; PRODUCT_BUNDLE_IDENTIFIER = com.local.iphonesignalfinder; INFOPLIST_FILE = Resources/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_ENTITLEMENTS = Resources/iPhoneSignalFinder.entitlements; CODE_SIGN_IDENTITY = "-"; CODE_SIGN_STYLE = Manual; ENABLE_APP_SANDBOX = YES; ENABLE_USER_SELECTED_FILES = readwrite; ENABLE_HARDENED_RUNTIME = YES; COMBINE_HIDPI_IMAGES = YES; SWIFT_EMIT_LOC_STRINGS = NO; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = ""; ENABLE_TESTABILITY = NO; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks"; }; };
+		247BF104A9AD002C539DA531 = {isa = XCConfigurationList; buildConfigurations = (AB52CB08E0FDF02BF6C67C33,5283471FF90C511CFE244FFF); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		7D6C719966B0E46CD816464D = {isa = XCConfigurationList; buildConfigurations = (59E1BEE911F66DA37FEBACDC,F4C425279CD5DDD18FD6DC6D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		0E8A3AD980EC179856012B7E = {isa = PBXNativeTarget; buildConfigurationList = 7D6C719966B0E46CD816464D; buildPhases = (BCE16DD0260827ECF338C787,7561BFB015D8F536760CB671,0189424A5A60FED329FA868E); buildRules = (); dependencies = (); name = iPhoneSignalFinder; productName = "iPhone Signal Finder"; productReference = 38A007151ABE87CC01A5B6E9; productType = "com.apple.product-type.application"; };
+		98F54143AB4E86B28C3AFEE0 = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = { 0E8A3AD980EC179856012B7E = { CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = 247BF104A9AD002C539DA531; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en,Base); mainGroup = B28B7AF69320201D1CF206EB; productRefGroup = 1EE63A94BAD0DF0FCB0E7B8C; projectDirPath = ""; projectRoot = ""; targets = (0E8A3AD980EC179856012B7E); };
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}
