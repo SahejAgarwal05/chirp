@@ -4,6 +4,8 @@
 
 # Chirp
 
+[![macOS build and checks](https://github.com/SahejAgarwal05/chirp/actions/workflows/ci.yml/badge.svg)](https://github.com/SahejAgarwal05/chirp/actions/workflows/ci.yml)
+
 A small native macOS hobby project inspired by a missing iPhone and a dead battery. Scan nearby Bluetooth advertisements, follow relative signal strength, and compare spots around the house.
 
 **macOS 14+ · SwiftUI · CoreBluetooth · Swift Charts · MIT license**
