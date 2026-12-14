@@ -68,4 +68,4 @@ Keep fixes small and describe what you actually tested. Do not commit personal c
 
 ## License and artwork
 
-[MIT](LICENSE). Independent hobby project, not affiliated with Apple. The original phone-and-radar logo was generated with OpenAI image generation. To regenerate the packaged icon from its source PNG, run `python3 Scripts/make-icon.py` before building.
+[MIT](LICENSE). Independent hobby project, not affiliated with Apple. The logo is drawn programmatically: `python3 Scripts/make-logo.py` renders `Resources/Branding/logo.png`, then `python3 Scripts/make-icon.py` packages it as `Resources/AppIcon.icns`.
