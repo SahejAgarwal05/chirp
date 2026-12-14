@@ -6,9 +6,9 @@ public enum AppRemovalValidation {
 
         public var errorDescription: String? {
             switch self {
-            case .notApplication: return "Select the built iPhone Signal Finder.app, not a project folder or executable."
-            case .differentCopy: return "Select the same copy of iPhone Signal Finder that is currently running."
-            case .wrongIdentifier: return "The selected application is not iPhone Signal Finder."
+            case .notApplication: return "Select the built Chirp.app, not a project folder or executable."
+            case .differentCopy: return "Select the same copy of Chirp that is currently running."
+            case .wrongIdentifier: return "The selected application is not Chirp."
             }
         }
     }
@@ -22,7 +22,7 @@ public enum AppRemovalValidation {
         let selected = selected.standardizedFileURL.resolvingSymlinksInPath()
         let running = running.standardizedFileURL.resolvingSymlinksInPath()
         guard selected == running else { throw ValidationError.differentCopy }
-        guard selectedBundleID == "com.local.iphonesignalfinder" else { throw ValidationError.wrongIdentifier }
+        guard selectedBundleID == "com.local.chirp" else { throw ValidationError.wrongIdentifier }
         return selected
     }
 }

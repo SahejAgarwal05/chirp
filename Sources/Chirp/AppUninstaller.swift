@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 #if SWIFT_PACKAGE
-import SignalCore
+import ChirpCore
 #endif
 
 @MainActor
@@ -26,8 +26,8 @@ final class AppUninstaller: ObservableObject {
         }
         errorMessage = nil
         let panel = NSOpenPanel()
-        panel.title = "Uninstall iPhone Signal Finder"
-        panel.message = "Select this running copy of iPhone Signal Finder.app to authorize moving it to Trash."
+        panel.title = "Uninstall Chirp"
+        panel.message = "Select this running copy of Chirp.app to authorize moving it to Trash."
         panel.prompt = "Move App to Trash"
         panel.directoryURL = runningURL.deletingLastPathComponent()
         panel.allowedContentTypes = [.applicationBundle]
@@ -90,7 +90,7 @@ struct UninstallView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Label("Finish & Uninstall", systemImage: "trash").font(.title2.weight(.semibold))
-            Text("Stop scanning, move this copy of iPhone Signal Finder to Trash, and quit.")
+            Text("Stop scanning, move this copy of Chirp to Trash, and quit.")
             Text("macOS will ask you to select the running app to allow removal. Export any observations you want to keep before continuing.")
                 .font(.callout).foregroundStyle(.secondary)
             Toggle("Also delete saved observations, labels and room measurements", isOn: $removeSavedData)

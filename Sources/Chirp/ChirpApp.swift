@@ -11,13 +11,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct iPhoneSignalFinderApp: App {
+struct ChirpApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var store = BluetoothStore()
     @StateObject private var uninstaller = AppUninstaller()
 
     var body: some Scene {
-        Window("iPhone Signal Finder", id: "main") {
+        Window("Chirp", id: "main") {
             ContentView(store: store, uninstaller: uninstaller)
                 .frame(minWidth: 1060, minHeight: 760)
                 .tint(.teal)

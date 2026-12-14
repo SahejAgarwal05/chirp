@@ -4,7 +4,7 @@ import CoreBluetooth
 import Foundation
 import UniformTypeIdentifiers
 #if SWIFT_PACKAGE
-import SignalCore
+import ChirpCore
 #endif
 
 struct ActiveMeasurement {
@@ -37,10 +37,10 @@ enum BluetoothAvailability {
     var instruction: String {
         switch self {
         case .idle: return "Start Scan requests access, then listens to advertisements nearby."
-        case .waiting: return "Allow iPhone Signal Finder in the macOS Bluetooth permission prompt."
+        case .waiting: return "Allow Chirp in the macOS Bluetooth permission prompt."
         case .ready: return "Move slowly, pause in each spot, and compare repeated readings."
         case .off: return "Turn Bluetooth on in Control Center or System Settings, then press Start Scan."
-        case .denied: return "Open System Settings → Privacy & Security → Bluetooth, allow iPhone Signal Finder, then reopen the app."
+        case .denied: return "Open System Settings → Privacy & Security → Bluetooth, allow Chirp, then reopen the app."
         case .restricted: return "Bluetooth is restricted by this Mac’s policy. Ask the Mac administrator to allow access."
         case .unsupported: return "This Mac does not report Bluetooth LE support. Use a Mac with supported Bluetooth hardware."
         case .resetting: return "Wait for Bluetooth to recover, then press Start Scan again."
@@ -71,7 +71,7 @@ final class BluetoothStore: NSObject, ObservableObject, @preconcurrency CBCentra
     private var dirty = false
     private var archiveWritesEnabled = true
     private var lastSave = Date()
-    private let diskQueue = DispatchQueue(label: "com.local.iphonesignalfinder.archive", qos: .utility)
+    private let diskQueue = DispatchQueue(label: "com.local.chirp.archive", qos: .utility)
     private let archiveURL: URL
     private let observationLimit = 250_000
     let isUIFixture: Bool
@@ -79,7 +79,7 @@ final class BluetoothStore: NSObject, ObservableObject, @preconcurrency CBCentra
     override init() {
         isUIFixture = CommandLine.arguments.contains("--ui-fixture")
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        archiveURL = support.appendingPathComponent("com.local.iphonesignalfinder", isDirectory: true).appendingPathComponent("session.json")
+        archiveURL = support.appendingPathComponent("com.local.chirp", isDirectory: true).appendingPathComponent("session.json")
         super.init()
         if isUIFixture { loadFixture() } else { restore() }
         timer = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect().sink { [weak self] date in

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="Resources/Branding/logo.png" width="144" alt="iPhone Signal Finder logo">
+  <img src="Resources/Branding/logo.png" width="144" alt="Chirp logo">
 </p>
 
-# iPhone Signal Finder
+# Chirp
 
 A small native macOS hobby project inspired by a missing iPhone and a dead battery. Scan nearby Bluetooth advertisements, follow relative signal strength, and compare spots around the house.
 
@@ -17,14 +17,14 @@ Use Swift 6 / Xcode 16 or newer Command Line Tools on a Mac:
 ```sh
 bash Scripts/test.sh
 bash Scripts/build-app.sh
-open "build/iPhone Signal Finder.app"
+open "build/Chirp.app"
 ```
 
-In VS Code, choose **Terminal → Run Task → Run iPhone Signal Finder**. The shared tasks also provide **Build iPhone Signal Finder** and **Test SignalCore**.
+In VS Code, choose **Terminal → Run Task → Run Chirp**. The shared tasks also provide **Build Chirp** and **Test ChirpCore**.
 
-With full Xcode, open `iPhoneSignalFinder.xcodeproj`, select **iPhoneSignalFinder → My Mac**, and Run. The Swift package supports `swift test --disable-sandbox` when XCTest is available through full Xcode. The command-line test script runs the same focused checks without XCTest.
+With full Xcode, open `Chirp.xcodeproj`, select **Chirp → My Mac**, and Run. The Swift package supports `swift test --disable-sandbox` when XCTest is available through full Xcode. The command-line test script runs the same focused checks without XCTest.
 
-The app is locally ad hoc signed, with a stable bundle identifier (`com.local.iphonesignalfinder`), Bluetooth usage description and Bluetooth sandbox entitlement. It is not Developer ID signed or notarized. Generated apps and ZIPs stay in the ignored `build/` folder.
+The app is locally ad hoc signed, with a stable bundle identifier (`com.local.chirp`), Bluetooth usage description and Bluetooth sandbox entitlement. It is not Developer ID signed or notarized. Generated apps and ZIPs stay in the ignored `build/` folder.
 
 ## Search
 
@@ -38,7 +38,7 @@ The median window is configurable from 5–60 seconds. RSSI 127 is ignored. Read
 
 ## Finish and uninstall
 
-Choose **Finish & Uninstall…** in the window footer or the **iPhone Signal Finder** app menu. Select this running copy of the `.app` when macOS asks for removal permission. The app stops scanning, moves itself to Trash and quits.
+Choose **Finish & Uninstall…** in the window footer or the **Chirp** app menu. Select this running copy of the `.app` when macOS asks for removal permission. The app stops scanning, moves itself to Trash and quits.
 
 Saved observations and measurements are kept by default. Check **Also delete saved observations, labels and room measurements** to remove the local session as part of uninstalling. Exported CSV files are kept. Only the running app copy can be selected for removal; the source project and other copies are not removed. The app never uninstalls merely because you close its window.
 
@@ -51,7 +51,7 @@ The standard matcher requires exactly **29 manufacturer-data bytes** beginning w
 No account, backend, telemetry or Bluetooth connections. Sessions are saved locally and restored paused. The graph cache keeps five minutes per identifier; the full observation log stops scanning at 250,000 callbacks so it can be exported and cleared. The sandboxed session normally lives at:
 
 ```text
-~/Library/Containers/com.local.iphonesignalfinder/Data/Library/Application Support/com.local.iphonesignalfinder/session.json
+~/Library/Containers/com.local.chirp/Data/Library/Application Support/com.local.chirp/session.json
 ```
 
 ## Testing and contributing
@@ -61,7 +61,7 @@ Focused checks cover packet parsing, RSSI analysis, measurements, CSV/JSON encod
 For a labelled synthetic UI fixture that does not scan or write the saved session:
 
 ```sh
-"build/iPhone Signal Finder.app/Contents/MacOS/iPhoneSignalFinder" --ui-fixture
+"build/Chirp.app/Contents/MacOS/Chirp" --ui-fixture
 ```
 
 Keep fixes small and describe what you actually tested. Do not commit personal captures, device identifiers, signing credentials or exports. The ignore rules cover local data, build files and editor state; synthetic CSV/ZIP fixtures are allowed under `Tests/**/Fixtures/` and `Tests/**/__fixtures__/`.

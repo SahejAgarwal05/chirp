@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
-    <key>CFBundleDisplayName</key><string>iPhone Signal Finder</string>
-    <key>CFBundleName</key><string>iPhone Signal Finder</string>
-    <key>CFBundleExecutable</key><string>iPhoneSignalFinder</string>
-    <key>CFBundleIdentifier</key><string>com.local.iphonesignalfinder</string>
+    <key>CFBundleDisplayName</key><string>Chirp</string>
+    <key>CFBundleName</key><string>Chirp</string>
+    <key>CFBundleExecutable</key><string>Chirp</string>
+    <key>CFBundleIdentifier</key><string>com.local.chirp</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>0.1.0</string>
@@ -17,6 +17,6 @@
     <key>NSHighResolutionCapable</key><true/>
     <key>NSSupportsAutomaticTermination</key><false/>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>Scan nearby Bluetooth advertisements and compare signal strength to help you search for your personal iPhone. No Bluetooth connections are made and data stays on this Mac.</string>
+    <string>Scan nearby Bluetooth advertisements and compare signal strength to help you search for a Find My candidate, such as an iPhone or AirTag. No Bluetooth connections are made and data stays on this Mac.</string>
 </dict>
 </plist>

@@ -1,6 +1,6 @@
 import SwiftUI
 #if SWIFT_PACKAGE
-import SignalCore
+import ChirpCore
 #endif
 
 struct MeasurementView: View {

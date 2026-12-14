@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 #if SWIFT_PACKAGE
-import SignalCore
+import ChirpCore
 #endif
 
 func rssiText(_ value: Double?) -> String {
@@ -79,7 +79,7 @@ struct ContentView: View {
         } message: {
             Text("This removes all devices, labels, observations and room measurements from this Mac. Export CSV files first if you want to keep them.")
         }
-        .alert("iPhone Signal Finder", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
+        .alert("Chirp", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
             Button("OK") { store.errorMessage = nil }
         } message: { Text(store.errorMessage ?? "") }
     }
@@ -88,9 +88,9 @@ struct ContentView: View {
         HStack(spacing: 14) {
             Image(nsImage: NSImage(named: NSImage.applicationIconName) ?? NSImage())
                 .resizable().scaledToFit().frame(width: 52, height: 52)
-                .accessibilityLabel("iPhone Signal Finder logo")
+                .accessibilityLabel("Chirp logo")
             VStack(alignment: .leading, spacing: 4) {
-                Text("iPhone Signal Finder").font(.title2.weight(.semibold))
+                Text("Chirp").font(.title2.weight(.semibold))
                 Text("Follow the signal. Search one spot at a time.").font(.callout).foregroundStyle(.secondary)
             }
             Spacer(minLength: 16)

@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "iPhoneSignalFinder",
+    name: "Chirp",
     platforms: [.macOS(.v14)],
-    products: [.executable(name: "iPhoneSignalFinder", targets: ["SignalFinder"])],
+    products: [.executable(name: "Chirp", targets: ["Chirp"])],
     targets: [
-        .target(name: "SignalCore"),
-        .executableTarget(name: "SignalFinder", dependencies: ["SignalCore"]),
-        .testTarget(name: "SignalCoreTests", dependencies: ["SignalCore"])
+        .target(name: "ChirpCore"),
+        .executableTarget(name: "Chirp", dependencies: ["ChirpCore"]),
+        .testTarget(name: "ChirpCoreTests", dependencies: ["ChirpCore"])
     ]
 )

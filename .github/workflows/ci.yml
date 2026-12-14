@@ -32,8 +32,8 @@ jobs:
 
       - name: Verify the Xcode project builds
         run: |
-          xcodebuild -project iPhoneSignalFinder.xcodeproj \
-            -scheme iPhoneSignalFinder -configuration Release \
+          xcodebuild -project Chirp.xcodeproj \
+            -scheme Chirp -configuration Release \
             -derivedDataPath build/Xcode CODE_SIGNING_ALLOWED=NO build
 
       - name: Build and verify the local development app
@@ -45,6 +45,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: iphone-signal-finder-${{ runner.arch }}
-          path: build/iPhone-Signal-Finder-macOS-*.zip
+          path: build/Chirp-macOS-*.zip
           if-no-files-found: error
           retention-days: 14

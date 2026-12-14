@@ -6,6 +6,6 @@ mkdir -p build/module-cache
 # assertion harness; the test file also works with swift test under full Xcode.
 xcrun swiftc -parse-as-library -swift-version 5 -D COMMAND_LINE_CHECKS \
     -module-cache-path "$PWD/build/module-cache" \
-    Sources/SignalCore/*.swift Tests/SignalCoreTests/SignalCoreTests.swift \
-    Tests/CommandLineRunner.swift -o build/SignalCoreChecks
-build/SignalCoreChecks
+    Sources/ChirpCore/*.swift Tests/ChirpCoreTests/ChirpCoreTests.swift \
+    Tests/CommandLineRunner.swift -o build/ChirpCoreChecks
+build/ChirpCoreChecks

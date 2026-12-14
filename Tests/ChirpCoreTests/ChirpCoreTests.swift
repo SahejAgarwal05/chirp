@@ -1,7 +1,7 @@
 import Foundation
 #if canImport(XCTest) && !COMMAND_LINE_CHECKS
 import XCTest
-@testable import SignalCore
+@testable import ChirpCore
 #endif
 
 final class AdvertisementParserTests: XCTestCase {
@@ -49,20 +49,20 @@ final class AdvertisementParserTests: XCTestCase {
 
 final class AppRemovalValidationTests: XCTestCase {
     func testAcceptsOnlyTheRunningAppWithItsExpectedIdentifier() throws {
-        let running = URL(fileURLWithPath: "/Applications/iPhone Signal Finder.app")
+        let running = URL(fileURLWithPath: "/Applications/Chirp.app")
         let result = try AppRemovalValidation.verify(selected: running, running: running,
-            selectedBundleID: "com.local.iphonesignalfinder")
+            selectedBundleID: "com.local.chirp")
         XCTAssertEqual(result, running.standardizedFileURL.resolvingSymlinksInPath())
     }
 
     func testRejectsOtherCopiesFoldersExecutablesAndBundleIDs() {
-        let running = URL(fileURLWithPath: "/Applications/iPhone Signal Finder.app")
-        let correctID = "com.local.iphonesignalfinder"
+        let running = URL(fileURLWithPath: "/Applications/Chirp.app")
+        let correctID = "com.local.chirp"
         let cases: [(URL, URL, String?)] = [
-            (URL(fileURLWithPath: "/Downloads/iPhone Signal Finder.app"), running, correctID),
+            (URL(fileURLWithPath: "/Downloads/Chirp.app"), running, correctID),
             (URL(fileURLWithPath: "/Applications/Other.app"), running, correctID),
             (URL(fileURLWithPath: "/Applications"), running, correctID),
-            (URL(fileURLWithPath: "/tmp/iPhoneSignalFinder"), running, correctID),
+            (URL(fileURLWithPath: "/tmp/Chirp"), running, correctID),
             (running, running, "com.example.other"),
             (running, running, nil),
             (running, URL(fileURLWithPath: "/tmp/command-line-build"), correctID),

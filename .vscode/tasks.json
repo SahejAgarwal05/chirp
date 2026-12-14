@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build iPhone Signal Finder",
+      "label": "Build Chirp",
       "type": "process",
       "command": "bash",
       "args": ["Scripts/build-app.sh"],
@@ -11,17 +11,17 @@
       "problemMatcher": []
     },
     {
-      "label": "Run iPhone Signal Finder",
+      "label": "Run Chirp",
       "type": "process",
       "command": "open",
-      "args": ["build/iPhone Signal Finder.app"],
+      "args": ["build/Chirp.app"],
       "options": { "cwd": "${workspaceFolder}" },
-      "dependsOn": "Build iPhone Signal Finder",
+      "dependsOn": "Build Chirp",
       "dependsOrder": "sequence",
       "problemMatcher": []
     },
     {
-      "label": "Test SignalCore",
+      "label": "Test ChirpCore",
       "type": "process",
       "command": "bash",
       "args": ["Scripts/test.sh"],
